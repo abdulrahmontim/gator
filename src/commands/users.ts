@@ -222,7 +222,7 @@ export async function browseHandler(cmdName: string, user: User, ...args: string
 
     console.log(`Found ${posts.length} posts for user ${user.name}`);
     for (const post of posts) {
-        console.log(`${post.publishedAt} from ${post.feedName}`);
+        console.log(`${post.publishedAt ?? "Unknown date"} from ${post.feedName}`);
         console.log(`--- ${post.title} ---`);
         console.log(`    ${post.description}`);
         console.log(`Link: ${post.url}`);
