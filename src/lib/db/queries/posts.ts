@@ -1,6 +1,6 @@
 import { db } from "..";
 import { posts, feeds, feedFollows, Post, NewPost } from "../schema";
-import { desc, eq } from "drizzle-orm";
+import { eq, sql } from "drizzle-orm";
 
 
 
@@ -30,7 +30,7 @@ export async function getPostsForUser(userId: string, limit: number) {
     .innerJoin(feeds, eq(posts.feedId, feeds.id))
     .innerJoin(feedFollows, eq(posts.feedId, feedFollows.feedId))
     .where(eq(feedFollows.userId, userId))
-    .orderBy(desc(posts.publishedAt))
+    .orderBy(sql`${posts.publishedAt} DESC NULLS LAST`)
     .limit(limit)
 
 

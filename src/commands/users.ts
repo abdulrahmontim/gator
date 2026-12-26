@@ -205,10 +205,14 @@ export async function unfollowHandler(cmdName: string, user: User, ...args: stri
 }
 
 export async function browseHandler(cmdName: string, user: User, ...args: string[]) {
+    if (args.length > 1) {
+        throw new Error(`Usage: ${cmdName} [limit]`);
+    }
+
     let limit = 2;
     if (args.length === 1) {
-        const specifiedLimit = parseInt(args[0], 10);
-        if (isNaN(specifiedLimit) || specifiedLimit <= 0) {
+        const specifiedLimit = Number(args[0]);
+        if (!/^\d+$/.test(args[0]) || !Number.isSafeInteger(specifiedLimit) || specifiedLimit <= 0) {
             throw new Error(`Invalid limit: ${args[0]}`);
         }
         limit = specifiedLimit;
