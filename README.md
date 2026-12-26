@@ -39,17 +39,16 @@ Gator reads its settings from `~/.gatorconfig.json` in your home directory:
 
 ```json
 {
-  "db_url": "postgres://username:password@localhost:5432/gator",
-  "current_user_name": "placeholder"
+  "db_url": "postgres://username:password@localhost:5432/gator"
 }
 ```
 
 | Key                 | Description                                                        |
 | ------------------- | ------------------------------------------------------------------ |
 | `db_url`            | PostgreSQL connection string                                       |
-| `current_user_name` | The active user, updated automatically by `register` and `login`   |
+| `current_user_name` | The active user, set automatically by `register` and `login`       |
 
-`current_user_name` must not be empty, even before you register your first user. Any placeholder value works, and `register` replaces it.
+You only need to set `db_url`. Gator adds `current_user_name` when you register your first user.
 
 This file contains your database credentials, so keep it out of version control.
 

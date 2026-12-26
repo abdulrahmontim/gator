@@ -12,12 +12,12 @@ export type UserCommandHandler = (
 
 
 export function middlewareLoggedIn(handler: UserCommandHandler): CommandHandler {
-    const config = readConfig();
-    if (!config.currentUserName) {
-        throw new Error("You must be logged in to run this command");
-    }
-
     return async (cmdName: string, ...args: string[]) => {
+        const config = readConfig();
+        if (!config.currentUserName) {
+            throw new Error("You must be logged in to run this command");
+        }
+
         const user = await getUser(config.currentUserName);
         if (!user) {
             throw new Error(`User ${config.currentUserName} not found`);
