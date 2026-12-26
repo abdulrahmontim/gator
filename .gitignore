@@ -1,0 +1,23 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+*.tsbuildinfo
+
+# Secrets and local config
+.env
+.env.*
+!.env.example
+.gatorconfig.json
+*.pem
+*.key
+
+# Logs
+*.log
+
+# Editor and OS files
+.vscode/
+.idea/
+.claude/settings.local.json
+.DS_Store
